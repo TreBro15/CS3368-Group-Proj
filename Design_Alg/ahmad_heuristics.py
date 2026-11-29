@@ -192,7 +192,9 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20, ga_pop=10, ga_eli
     self.solved= cost == 0
     if self.solved:
         self.grid= grid
-    return self.solved
+        return True
+    # SA/GA gave up: CSP backtracking on the puzzle (not on the SA grid)
+    return self.solve()
 
 def print_sa_statistics(self):
     print("\n--- Simulated Annealing Statistics ---")
