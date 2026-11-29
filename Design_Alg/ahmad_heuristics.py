@@ -24,6 +24,16 @@ def sa_cost(self, grid):
 
     return rows + cols
 
+def sa_partial_cost(grid, rows, cols):
+    """sa_cost terms for only the given rows and columns (same formula as sa_cost)."""
+    total = 0
+    for r in rows:
+        total += 9 - len(set(grid[r])) + (0 in grid[r])
+    for c in cols:
+        col = {grid[r][c] for r in range(9)}
+        total += 9 - len(col) + (0 in col)
+    return total
+
 def sa_random_fill(self, fixed):
     #Fill each 3x3 block's nonfixed (meaning not clues) cells with that block's missing digits,
     # random order, basically just fill all randomly
@@ -80,9 +90,11 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20):
             best= cost  #lowest cost seen in this chain
             for _ in range(chain_len):
                 a, b = random_move()
+                rows, cols = {a[0], b[0]}, {a[1], b[1]}  # only the lines this swap touches
+                before = sa_partial_cost(grid, rows, cols)
                 swap(grid, a, b)
-                new_cost= self.sa_cost(grid)
-                delta= new_cost - cost
+                delta = sa_partial_cost(grid, rows, cols) - before
+                new_cost = cost + delta
                 self.sa_iterations+= 1
                 if delta <= 0 or random.random() < math.exp(-delta / t):
                     cost= new_cost
