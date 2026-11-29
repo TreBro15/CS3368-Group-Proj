@@ -48,10 +48,26 @@ def sa_random_fill(self, fixed):
                     grid[r][c] = missing.pop()
     return grid
 
+def ga_crossover(p1, p2):
+    """Child takes each whole 3x3 box from p1 or p2 (50/50). Givens and 1-9 per box stay intact."""
+    child = [row[:] for row in p1]
+    for br in range(0, 9, 3):
+        for bc in range(0, 9, 3):
+            if random.random() < 0.5:
+                for r in range(br, br + 3):
+                    child[r][bc:bc + 3] = p2[r][bc:bc + 3]
+    return child
 
-def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20):
+def ga_pick(population, costs):
+    """Tournament of 2: the lower-cost of two random population members."""
+    i = random.randrange(len(population))
+    j = random.randrange(len(population))
+    return population[i] if costs[i] <= costs[j] else population[j]
+
+
+def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20, ga_pop=10, ga_elite=5, ga_children=10):
     """Simulated annealing, swaps 2 non-fixed cells in the same block.
-    Reheats w/ a new random grid after stale_limit chains with no improvement.
+    Reheats w/ a GA child of the best grids after stale_limit chains with no improvement.
     """
     fixed= [[v != self.empty_cell for v in row] for row in self.grid]
     # non-fixed cells grouped by block, only blocks with 2+ of them can swap bc u swap both
@@ -75,6 +91,8 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20):
     self.reheats= 0
     grid= self.sa_random_fill(fixed)
     cost= self.sa_cost(grid)
+    run_best_cost, run_best_grid = cost, [row[:] for row in grid]  # best grid of this run
+    elite = []  # (cost, grid): best grid of each finished run, lowest cost first
 
     if movable:
         #from article, starting temp is stddev of cost over a few random swaps
@@ -99,6 +117,8 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20):
                 if delta <= 0 or random.random() < math.exp(-delta / t):
                     cost= new_cost
                     best = min(best, cost)
+                    if cost < run_best_cost:
+                        run_best_cost, run_best_grid = cost, [row[:] for row in grid]
                     if cost == 0:
                         break
                 else:
@@ -113,8 +133,21 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20):
                 if self.reheats >= max_reheats:
                     break
                 self.reheats += 1
-                grid= self.sa_random_fill(fixed)
+                # GA step: breed the restart grid from the best grids so far
+                elite.append((run_best_cost, run_best_grid))
+                elite.sort(key=lambda e: e[0])
+                del elite[ga_elite:]
+                population = [g for _, g in elite]
+                while len(population) < ga_pop:
+                    population.append(self.sa_random_fill(fixed))
+                costs = [self.sa_cost(g) for g in population]
+                children = [
+                    ga_crossover(ga_pick(population, costs), ga_pick(population, costs))
+                    for _ in range(ga_children)
+                ]
+                grid = min(children, key=self.sa_cost)
                 cost= prev_best= self.sa_cost(grid)
+                run_best_cost, run_best_grid = cost, [row[:] for row in grid]
                 t, stale = t0, 0
 
     self.solved= cost == 0
