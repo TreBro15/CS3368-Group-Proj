@@ -64,11 +64,52 @@ def ga_pick(population, costs):
     j = random.randrange(len(population))
     return population[i] if costs[i] <= costs[j] else population[j]
 
+# rows, columns and boxes of the 9x9 grid, as lists of (row, col)
+SA_UNITS = (
+    [[(r, c) for c in range(9)] for r in range(9)]
+    + [[(r, c) for r in range(9)] for c in range(9)]
+    + [[(br + i, bc + j) for i in range(3) for j in range(3)]
+       for br in (0, 3, 6) for bc in (0, 3, 6)]
+)
+
+def fill_forced_cells(self):
+    """Fill every forced cell before SA (Lewis 2007, CP + SA hybrid), repeating until nothing changes:
+    - AC-3 (Sudoku.py) leaves some cells with one possible value: naked singles.
+    - A digit with only one possible cell in a row, column or box goes there: hidden singles.
+    Writes the values into self.grid. Returns False if the puzzle has a contradiction."""
+    self.preprocess_domains()
+    while True:
+        if not self.maintain_arc_consistency() or any(not d for row in self.domains for d in row):
+            return False
+        for r in range(9):  # naked singles
+            for c in range(9):
+                if self.grid[r][c] == self.empty_cell and len(self.domains[r][c]) == 1:
+                    self.grid[r][c] = next(iter(self.domains[r][c]))
+        changed = False
+        for unit in SA_UNITS:  # hidden singles
+            for d in range(1, 10):
+                spots = [(r, c) for r, c in unit if d in self.domains[r][c]]
+                if not spots:
+                    return False  # digit d fits nowhere in this unit
+                r, c = spots[0]
+                if len(spots) == 1 and self.grid[r][c] == self.empty_cell:
+                    self.grid[r][c] = d
+                    self.domains[r][c] = {d}
+                    changed = True
+        if not changed:
+            return True
+
 
 def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20, ga_pop=10, ga_elite=5, ga_children=10):
     """Simulated annealing, swaps 2 non-fixed cells in the same block.
     Reheats w/ a GA child of the best grids after stale_limit chains with no improvement.
     """
+    self.sa_iterations= 0
+    self.reheats= 0
+    # forced cells first (AC-3 + hidden singles): they become fixed like givens
+    if not fill_forced_cells(self):
+        self.solved = False
+        return False  # contradiction: puzzle has no solution
     fixed= [[v != self.empty_cell for v in row] for row in self.grid]
     # non-fixed cells grouped by block, only blocks with 2+ of them can swap bc u swap both
     blocks= {}
@@ -87,8 +128,6 @@ def solve_sa(self, alpha=0.99, stale_limit=20, max_reheats=20, ga_pop=10, ga_eli
         b= random.choice([x for x in blocks[(a[0] // 3, a[1] // 3)] if x != a])
         return a, b
 
-    self.sa_iterations= 0
-    self.reheats= 0
     grid= self.sa_random_fill(fixed)
     cost= self.sa_cost(grid)
     run_best_cost, run_best_grid = cost, [row[:] for row in grid]  # best grid of this run
