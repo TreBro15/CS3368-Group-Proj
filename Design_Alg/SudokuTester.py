@@ -35,6 +35,28 @@ def get_benchmark_models():
 
     return models
 
+
+def choose_models():
+    """Asks which models to run, returns (models, SA results name)."""
+    while True:
+        print("\nChoose models to run:")
+        print("1. All CSP configurations")
+        print("2. Simulated Annealing (SA)")
+        print("3. All (CSP configurations + SA)")
+        choice= input("Enter 1, 2, or 3: ").strip()
+        if choice in ("1", "2", "3"):
+            break
+        print("Invalid choice. Try again.")
+
+    models= get_benchmark_models() if choice in ("1", "3") else []
+    sa_name= None
+    if choice in ("2", "3"):
+        # csp settings only used if SA falls back to backtracking
+        models.append({"name": "SA", "variable_heuristic": "mrv", "value_heuristic": "lcv",
+                       "use_arc_consistency": True, "algorithm": "sa"})
+        sa_name = input("SA results name, saved as data/<name>.csv and .png (blank for sa_benchmark): ").strip() or "sa_benchmark"
+    return models, sa_name
+
 def run_solver(solver, algorithm):
     """Run the selected solver and return its result and elapsed time."""
     start_time = time.perf_counter()
@@ -454,11 +476,36 @@ def plot_benchmark_results(results, algorithm="csp"):
 
         print(f"Saved {filename}")
 
-def export_results_to_csv(results):
+def plot_sa_results(results, name):
+    """SA runtime vs empty cells, same look as sa_base.png."""
+    import matplotlib.pyplot as plt
+
+    empty_counts= [r["empty_cells"] for r in results]
+    runtimes_ms= [r["execution_time_ms"] for r in results]
+    grouped= {}
+    for e, t in zip(empty_counts, runtimes_ms):
+        grouped.setdefault(e, []).append(t)
+    xs= sorted(grouped)
+
+    plt.figure()
+    plt.scatter(empty_counts, runtimes_ms, alpha=0.7, label="Individual tests")
+    plt.plot(xs, [sum(grouped[x]) / len(grouped[x]) for x in xs], marker="o", label="Average runtime")
+    plt.xlabel("Number of empty cells")
+    plt.ylabel("Execution time (milliseconds)")
+    plt.title(f"Sudoku Solver Runtime (SA: {name})")
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    output_path = Path(__file__).parent.parent / "data" / f"{name}.png"
+    plt.savefig(output_path)
+    plt.close()
+    print(f"Saved {output_path}")
+
+def export_results_to_csv(results, filename="sudoku_benchmark.csv"):
     """Write benchmark results to a CSV file."""
     output_dir = Path(__file__).parent.parent / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "sudoku_benchmark.csv"
+    output_path = output_dir / filename
 
     fieldnames = [
     "test_number",
@@ -733,7 +780,7 @@ if __name__ == "__main__":
         seed,
     ) = get_user_settings()
 
-    models = get_benchmark_models()
+    models, sa_name = choose_models()
 
     print("\n--- Models Selected ---")
     for model in models:
@@ -800,7 +847,8 @@ if __name__ == "__main__":
                 use_arc_consistency=model["use_arc_consistency"],
             )
 
-            solved, elapsed_time = run_solver(solver, "csp")
+            algorithm= model["algorithm"]
+            solved, elapsed_time = run_solver(solver, algorithm)
 
             valid = (
                 solved and is_valid_solution(solver.grid, puzzle)
@@ -817,7 +865,7 @@ if __name__ == "__main__":
                 "dataset_row": dataset_row,
                 "rating": rating,
                 "model": model["name"],
-                "algorithm": "csp",
+                "algorithm": algorithm,
                 "empty_cells": empty_cells,
                 "execution_time_ms": elapsed_time * 1000,
                 "solved": solved,
@@ -826,11 +874,16 @@ if __name__ == "__main__":
                 "recursive_calls": solver.recursive_calls,
                 "backtrack_steps": solver.backtrack_steps,
                 "forward_steps": solver.forward_steps,
-                "sa_iterations": None,
-                "reheats": None,
+                # for SA recursive_calls > 0 means it fell back to backtracking
+                "sa_iterations": solver.sa_iterations if algorithm == "sa" else None,
+                "reheats": solver.reheats if algorithm == "sa" else None,
             }
 
             results.append(result)
+
+            if algorithm == "sa":
+                print(f"{model['name']:<25} {elapsed_time * 1000:>10.3f} ms | Reheats: {solver.reheats:>7} | Swaps: {solver.sa_iterations:>9} | Solved: {solved}")
+                continue
 
             print(
                 f"{model['name']:<25} "
@@ -841,6 +894,12 @@ if __name__ == "__main__":
             )
 
     # Export and visualize results.
-    export_results_to_csv(results)
-
-    plot_benchmark_results(results, "csp")
+    csp_results= [r for r in results if r["algorithm"] == "csp"]
+    sa_results= [r for r in results if r["algorithm"] == "sa"]
+    if csp_results:
+        export_results_to_csv(csp_results)
+    if sa_results:  # own csv/png so it doesnt overwrite the csp one
+        export_results_to_csv(sa_results, f"{sa_name}.csv")
+        plot_sa_results(sa_results, sa_name)
+    if csp_results:
+        plot_benchmark_results(csp_results, "csp")
