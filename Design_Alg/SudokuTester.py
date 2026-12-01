@@ -43,8 +43,8 @@ def choose_models():
         print("1. All CSP configurations")
         print("2. Simulated Annealing (SA)")
         print("3. All (CSP configurations + SA)")
-        print("4. Min-conflicts ILS vs interim heuristics (Jacob)")
-        print("5. ILS versions (Jacob)")
+        print("4. Min-conflicts ILS vs interim heuristics")
+        print("5. ILS versions")
         choice = input("Enter 1, 2, 3, 4, or 5: ").strip()
         if choice in ("1", "2", "3", "4", "5"):
             break

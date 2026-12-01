@@ -1,0 +1,201 @@
+test_number,puzzle_name,dataset_row,rating,model,algorithm,empty_cells,execution_time_ms,solved,valid,matches_known_solution,recursive_calls,backtrack_steps,forward_steps,sa_iterations,reheats,ils_steps,perturbations,solved_by
+1,267175,7329,2.3,ILS random refill (no CP),ils,57,894.7251669596881,True,True,True,0,0,0,,,29124,15,local search
+1,267175,7329,2.3,"ILS + CP, fewest options first",ils,57,60.525416978634894,True,True,True,51,0,0,,,1911,1,forward checking
+1,267175,7329,2.3,"ILS + CP, fewest options, 20000 calls",ils,57,60.39833300746977,True,True,True,51,0,0,,,1911,1,forward checking
+1,267175,7329,2.3,"ILS + CP, conflict heuristic (final)",ils,57,60.830208007246256,True,True,True,56,6,0,,,1911,1,forward checking
+2,2934729,5291,2.2,ILS random refill (no CP),ils,56,68.34629096556455,True,True,True,0,0,0,,,2111,0,local search
+2,2934729,5291,2.2,"ILS + CP, fewest options first",ils,56,67.77383398730308,True,True,True,0,0,0,,,2111,0,local search
+2,2934729,5291,2.2,"ILS + CP, fewest options, 20000 calls",ils,56,66.13537494558841,True,True,True,0,0,0,,,2111,0,local search
+2,2934729,5291,2.2,"ILS + CP, conflict heuristic (final)",ils,56,66.92037498578429,True,True,True,0,0,0,,,2111,0,local search
+3,1423912,647,4.5,ILS random refill (no CP),ils,57,5000.070625101216,False,False,False,0,0,0,,,170991,104,
+3,1423912,647,4.5,"ILS + CP, fewest options first",ils,57,64.62858302984387,True,True,True,66,15,0,,,2079,1,forward checking
+3,1423912,647,4.5,"ILS + CP, fewest options, 20000 calls",ils,57,64.78266604244709,True,True,True,66,15,0,,,2079,1,forward checking
+3,1423912,647,4.5,"ILS + CP, conflict heuristic (final)",ils,57,65.34800003282726,True,True,True,66,16,0,,,2079,1,forward checking
+4,720645,3428,2.0,ILS random refill (no CP),ils,56,5000.0712079927325,False,False,False,0,0,0,,,152980,92,
+4,720645,3428,2.0,"ILS + CP, fewest options first",ils,56,105.00012489501387,True,True,True,85,30,0,,,3496,1,forward checking
+4,720645,3428,2.0,"ILS + CP, fewest options, 20000 calls",ils,56,107.17883298639208,True,True,True,85,30,0,,,3496,1,forward checking
+4,720645,3428,2.0,"ILS + CP, conflict heuristic (final)",ils,56,108.24770806357265,True,True,True,103,51,0,,,3496,1,forward checking
+5,1775043,3585,4.5,ILS random refill (no CP),ils,57,2891.51466707699,True,True,True,0,0,0,,,100704,57,local search
+5,1775043,3585,4.5,"ILS + CP, fewest options first",ils,57,135.15883299987763,True,True,True,1553,1652,0,,,3383,1,forward checking
+5,1775043,3585,4.5,"ILS + CP, fewest options, 20000 calls",ils,57,135.85700001567602,True,True,True,1553,1652,0,,,3383,1,forward checking
+5,1775043,3585,4.5,"ILS + CP, conflict heuristic (final)",ils,57,116.1259999498725,True,True,True,344,321,0,,,3383,1,forward checking
+6,1259180,1159,3.5,ILS random refill (no CP),ils,55,501.2601250782609,True,True,True,0,0,0,,,16766,8,local search
+6,1259180,1159,3.5,"ILS + CP, fewest options first",ils,55,96.07283398509026,True,True,True,1472,1535,0,,,2080,1,forward checking
+6,1259180,1159,3.5,"ILS + CP, fewest options, 20000 calls",ils,55,96.76824999041855,True,True,True,1472,1535,0,,,2080,1,forward checking
+6,1259180,1159,3.5,"ILS + CP, conflict heuristic (final)",ils,55,75.4886670038104,True,True,True,252,217,0,,,2080,1,forward checking
+7,601723,1586,2.4,ILS random refill (no CP),ils,57,5000.079457997344,False,False,False,0,0,0,,,176863,108,
+7,601723,1586,2.4,"ILS + CP, fewest options first",ils,57,88.25783291831613,True,True,True,90,37,0,,,2649,1,forward checking
+7,601723,1586,2.4,"ILS + CP, fewest options, 20000 calls",ils,57,88.60741695389152,True,True,True,90,37,0,,,2649,1,forward checking
+7,601723,1586,2.4,"ILS + CP, conflict heuristic (final)",ils,57,95.9606250980869,True,True,True,247,206,0,,,2649,1,forward checking
+8,1172716,8890,2.3,ILS random refill (no CP),ils,58,809.4339579110965,True,True,True,0,0,0,,,26591,11,local search
+8,1172716,8890,2.3,"ILS + CP, fewest options first",ils,58,124.84470894560218,True,True,True,129,82,0,,,3933,1,forward checking
+8,1172716,8890,2.3,"ILS + CP, fewest options, 20000 calls",ils,58,126.09074998181313,True,True,True,129,82,0,,,3933,1,forward checking
+8,1172716,8890,2.3,"ILS + CP, conflict heuristic (final)",ils,58,127.4764999980107,True,True,True,86,31,0,,,3933,1,forward checking
+9,2414761,1732,2.0,ILS random refill (no CP),ils,55,161.37783299200237,True,True,True,0,0,0,,,4955,1,local search
+9,2414761,1732,2.0,"ILS + CP, fewest options first",ils,55,79.38800007104874,True,True,True,82,33,0,,,2302,1,forward checking
+9,2414761,1732,2.0,"ILS + CP, fewest options, 20000 calls",ils,55,79.13662504870445,True,True,True,82,33,0,,,2302,1,forward checking
+9,2414761,1732,2.0,"ILS + CP, conflict heuristic (final)",ils,55,89.98662501107901,True,True,True,304,287,0,,,2302,1,forward checking
+10,749853,5422,2.2,ILS random refill (no CP),ils,58,989.0413329703733,True,True,True,0,0,0,,,31819,17,local search
+10,749853,5422,2.2,"ILS + CP, fewest options first",ils,58,89.08700000029057,True,True,True,248,215,0,,,2604,1,forward checking
+10,749853,5422,2.2,"ILS + CP, fewest options, 20000 calls",ils,58,88.96791702136397,True,True,True,248,215,0,,,2604,1,forward checking
+10,749853,5422,2.2,"ILS + CP, conflict heuristic (final)",ils,58,92.0342500321567,True,True,True,125,75,0,,,2604,1,forward checking
+11,1014170,9354,3.0,ILS random refill (no CP),ils,57,2042.3171669244766,True,True,True,0,0,0,,,65331,38,local search
+11,1014170,9354,3.0,"ILS + CP, fewest options first",ils,57,65.18679205328226,True,True,True,337,318,0,,,1841,1,forward checking
+11,1014170,9354,3.0,"ILS + CP, fewest options, 20000 calls",ils,57,64.87650005146861,True,True,True,337,318,0,,,1841,1,forward checking
+11,1014170,9354,3.0,"ILS + CP, conflict heuristic (final)",ils,57,60.30537490732968,True,True,True,58,0,0,,,1841,1,forward checking
+12,161647,227,4.5,ILS random refill (no CP),ils,57,5000.077374977991,False,False,False,0,0,0,,,163683,97,
+12,161647,227,4.5,"ILS + CP, fewest options first",ils,57,126.08862505294383,True,True,True,127,76,0,,,4060,1,forward checking
+12,161647,227,4.5,"ILS + CP, fewest options, 20000 calls",ils,57,128.15291690640152,True,True,True,127,76,0,,,4060,1,forward checking
+12,161647,227,4.5,"ILS + CP, conflict heuristic (final)",ils,57,127.22041690722108,True,True,True,108,55,0,,,4060,1,forward checking
+13,2768839,6390,4.5,ILS random refill (no CP),ils,58,5000.078541925177,False,False,False,0,0,0,,,165064,99,
+13,2768839,6390,4.5,"ILS + CP, fewest options first",ils,58,5000.411208020523,False,False,False,2118,2156,0,,,163496,97,
+13,2768839,6390,4.5,"ILS + CP, fewest options, 20000 calls",ils,58,309.3570419587195,True,True,True,8686,9479,0,,,4154,1,forward checking
+13,2768839,6390,4.5,"ILS + CP, conflict heuristic (final)",ils,58,129.58579196128994,True,True,True,59,0,0,,,4154,1,forward checking
+14,1378325,8870,4.2,ILS random refill (no CP),ils,55,137.72212504409254,True,True,True,0,0,0,,,4470,1,local search
+14,1378325,8870,4.2,"ILS + CP, fewest options first",ils,55,78.40658293571323,True,True,True,326,305,0,,,2313,1,forward checking
+14,1378325,8870,4.2,"ILS + CP, fewest options, 20000 calls",ils,55,78.22920905891806,True,True,True,326,305,0,,,2313,1,forward checking
+14,1378325,8870,4.2,"ILS + CP, conflict heuristic (final)",ils,55,86.04137506335974,True,True,True,357,335,0,,,2313,1,forward checking
+15,2432089,6388,2.7,ILS random refill (no CP),ils,57,2373.644166975282,True,True,True,0,0,0,,,79359,45,local search
+15,2432089,6388,2.7,"ILS + CP, fewest options first",ils,57,104.2263749986887,True,True,True,377,343,0,,,3085,1,forward checking
+15,2432089,6388,2.7,"ILS + CP, fewest options, 20000 calls",ils,57,103.53766696061939,True,True,True,377,343,0,,,3085,1,forward checking
+15,2432089,6388,2.7,"ILS + CP, conflict heuristic (final)",ils,57,120.82908302545547,True,True,True,623,611,0,,,3085,1,forward checking
+16,415123,9938,2.1,ILS random refill (no CP),ils,58,177.32487502507865,True,True,True,0,0,0,,,5464,1,local search
+16,415123,9938,2.1,"ILS + CP, fewest options first",ils,58,141.8045830214396,True,True,True,1044,1087,0,,,3731,1,forward checking
+16,415123,9938,2.1,"ILS + CP, fewest options, 20000 calls",ils,58,145.20370808895677,True,True,True,1044,1087,0,,,3731,1,forward checking
+16,415123,9938,2.1,"ILS + CP, conflict heuristic (final)",ils,58,124.31250000372529,True,True,True,99,45,0,,,3731,1,forward checking
+17,1529564,6095,4.1,ILS random refill (no CP),ils,57,5000.065124942921,False,False,False,0,0,0,,,162826,97,
+17,1529564,6095,4.1,"ILS + CP, fewest options first",ils,57,118.06658306159079,True,True,True,1466,1539,0,,,2853,1,forward checking
+17,1529564,6095,4.1,"ILS + CP, fewest options, 20000 calls",ils,57,118.71470895130187,True,True,True,1466,1539,0,,,2853,1,forward checking
+17,1529564,6095,4.1,"ILS + CP, conflict heuristic (final)",ils,57,99.01820798404515,True,True,True,289,257,0,,,2853,1,forward checking
+18,1490272,222,3.2,ILS random refill (no CP),ils,56,5000.073916977271,False,False,False,0,0,0,,,171261,104,
+18,1490272,222,3.2,"ILS + CP, fewest options first",ils,56,64.84899995848536,True,True,True,237,193,0,,,1944,1,forward checking
+18,1490272,222,3.2,"ILS + CP, fewest options, 20000 calls",ils,56,64.614332979545,True,True,True,237,193,0,,,1944,1,forward checking
+18,1490272,222,3.2,"ILS + CP, conflict heuristic (final)",ils,56,62.811417039483786,True,True,True,94,42,0,,,1944,1,forward checking
+19,499204,7022,2.9,ILS random refill (no CP),ils,59,5000.078000011854,False,False,False,0,0,0,,,157378,94,
+19,499204,7022,2.9,"ILS + CP, fewest options first",ils,59,5000.430208048783,False,False,False,2107,2162,0,,,151574,91,
+19,499204,7022,2.9,"ILS + CP, fewest options, 20000 calls",ils,59,192.40716600324959,True,True,True,3236,3486,0,,,3792,1,forward checking
+19,499204,7022,2.9,"ILS + CP, conflict heuristic (final)",ils,59,154.94725003372878,True,True,True,837,849,0,,,3792,1,forward checking
+20,1696219,5445,2.5,ILS random refill (no CP),ils,58,4293.598708929494,True,True,True,0,0,0,,,136669,80,local search
+20,1696219,5445,2.5,"ILS + CP, fewest options first",ils,58,86.03329106699675,True,True,True,392,362,0,,,2468,1,forward checking
+20,1696219,5445,2.5,"ILS + CP, fewest options, 20000 calls",ils,58,85.85970790591091,True,True,True,392,362,0,,,2468,1,forward checking
+20,1696219,5445,2.5,"ILS + CP, conflict heuristic (final)",ils,58,117.04116698820144,True,True,True,1003,1067,0,,,2468,1,forward checking
+21,242962,7614,4.6,ILS random refill (no CP),ils,56,1684.0915000066161,True,True,True,0,0,0,,,55450,29,local search
+21,242962,7614,4.6,"ILS + CP, fewest options first",ils,56,5000.481582945213,False,False,False,2135,2175,0,,,162732,98,
+21,242962,7614,4.6,"ILS + CP, fewest options, 20000 calls",ils,56,121.96612497791648,True,True,True,2681,2847,0,,,2192,1,forward checking
+21,242962,7614,4.6,"ILS + CP, conflict heuristic (final)",ils,56,114.33787504211068,True,True,True,1146,1205,0,,,2192,1,forward checking
+22,2496088,6621,5.0,ILS random refill (no CP),ils,58,764.6214159904048,True,True,True,0,0,0,,,23700,12,local search
+22,2496088,6621,5.0,"ILS + CP, fewest options first",ils,58,94.60299997590482,True,True,True,1247,1299,0,,,2047,1,forward checking
+22,2496088,6621,5.0,"ILS + CP, fewest options, 20000 calls",ils,58,92.93000004254282,True,True,True,1247,1299,0,,,2047,1,forward checking
+22,2496088,6621,5.0,"ILS + CP, conflict heuristic (final)",ils,58,85.45058395247906,True,True,True,358,327,0,,,2047,1,forward checking
+23,962707,1183,5.0,ILS random refill (no CP),ils,57,5000.078291981481,False,False,False,0,0,0,,,168462,101,
+23,962707,1183,5.0,"ILS + CP, fewest options first",ils,57,66.45416701212525,True,True,True,150,101,0,,,2042,1,forward checking
+23,962707,1183,5.0,"ILS + CP, fewest options, 20000 calls",ils,57,66.01933401543647,True,True,True,150,101,0,,,2042,1,forward checking
+23,962707,1183,5.0,"ILS + CP, conflict heuristic (final)",ils,57,75.07841696497053,True,True,True,315,282,0,,,2042,1,forward checking
+24,1758085,345,5.1,ILS random refill (no CP),ils,58,5000.059957965277,False,False,False,0,0,0,,,157666,96,
+24,1758085,345,5.1,"ILS + CP, fewest options first",ils,58,88.67874997667968,True,True,True,995,1023,0,,,2128,1,forward checking
+24,1758085,345,5.1,"ILS + CP, fewest options, 20000 calls",ils,58,87.95779198408127,True,True,True,995,1023,0,,,2128,1,forward checking
+24,1758085,345,5.1,"ILS + CP, conflict heuristic (final)",ils,58,95.54079198278487,True,True,True,724,746,0,,,2128,1,forward checking
+25,2448521,5143,2.3,ILS random refill (no CP),ils,56,351.1292920447886,True,True,True,0,0,0,,,11328,5,local search
+25,2448521,5143,2.3,"ILS + CP, fewest options first",ils,56,93.19333301391453,True,True,True,1347,1401,0,,,2050,1,forward checking
+25,2448521,5143,2.3,"ILS + CP, fewest options, 20000 calls",ils,56,91.64270898327231,True,True,True,1347,1401,0,,,2050,1,forward checking
+25,2448521,5143,2.3,"ILS + CP, conflict heuristic (final)",ils,56,73.27537494711578,True,True,True,224,181,0,,,2050,1,forward checking
+26,660425,4285,4.1,ILS random refill (no CP),ils,55,568.9105830388144,True,True,True,0,0,0,,,19490,10,local search
+26,660425,4285,4.1,"ILS + CP, fewest options first",ils,55,69.3618330406025,True,True,True,145,96,0,,,2221,1,forward checking
+26,660425,4285,4.1,"ILS + CP, fewest options, 20000 calls",ils,55,69.5623749634251,True,True,True,145,96,0,,,2221,1,forward checking
+26,660425,4285,4.1,"ILS + CP, conflict heuristic (final)",ils,55,78.09112500399351,True,True,True,310,283,0,,,2221,1,forward checking
+27,898894,8968,2.2,ILS random refill (no CP),ils,56,5000.058416975662,False,False,False,0,0,0,,,168969,103,
+27,898894,8968,2.2,"ILS + CP, fewest options first",ils,56,69.83608298469335,True,True,True,93,39,0,,,2220,1,forward checking
+27,898894,8968,2.2,"ILS + CP, fewest options, 20000 calls",ils,56,69.27554099820554,True,True,True,93,39,0,,,2220,1,forward checking
+27,898894,8968,2.2,"ILS + CP, conflict heuristic (final)",ils,56,70.26787498034537,True,True,True,95,41,0,,,2220,1,forward checking
+28,1960150,1658,3.3,ILS random refill (no CP),ils,56,5000.058916979469,False,False,False,0,0,0,,,159519,96,
+28,1960150,1658,3.3,"ILS + CP, fewest options first",ils,56,59.60570799652487,True,True,True,236,190,0,,,1786,1,forward checking
+28,1960150,1658,3.3,"ILS + CP, fewest options, 20000 calls",ils,56,59.23220806289464,True,True,True,236,190,0,,,1786,1,forward checking
+28,1960150,1658,3.3,"ILS + CP, conflict heuristic (final)",ils,56,73.43920797575265,True,True,True,485,471,0,,,1786,1,forward checking
+29,2486499,3045,2.2,ILS random refill (no CP),ils,55,565.4820420313627,True,True,True,0,0,0,,,20244,11,local search
+29,2486499,3045,2.2,"ILS + CP, fewest options first",ils,55,58.28937503974885,True,True,True,84,37,0,,,2043,1,forward checking
+29,2486499,3045,2.2,"ILS + CP, fewest options, 20000 calls",ils,55,57.98454105388373,True,True,True,84,37,0,,,2043,1,forward checking
+29,2486499,3045,2.2,"ILS + CP, conflict heuristic (final)",ils,55,58.665000018663704,True,True,True,55,6,0,,,2043,1,forward checking
+30,2368854,9281,3.2,ILS random refill (no CP),ils,56,392.9389169206843,True,True,True,0,0,0,,,13265,5,local search
+30,2368854,9281,3.2,"ILS + CP, fewest options first",ils,56,112.4972909456119,True,True,True,268,233,0,,,3524,1,forward checking
+30,2368854,9281,3.2,"ILS + CP, fewest options, 20000 calls",ils,56,112.74520808365196,True,True,True,268,233,0,,,3524,1,forward checking
+30,2368854,9281,3.2,"ILS + CP, conflict heuristic (final)",ils,56,114.61983295157552,True,True,True,157,109,0,,,3524,1,forward checking
+31,1235710,1143,4.4,ILS random refill (no CP),ils,58,5000.072708004154,False,False,False,0,0,0,,,163483,100,
+31,1235710,1143,4.4,"ILS + CP, fewest options first",ils,58,114.47020806372166,True,True,True,1342,1405,0,,,2585,1,forward checking
+31,1235710,1143,4.4,"ILS + CP, fewest options, 20000 calls",ils,58,115.44995801523328,True,True,True,1342,1405,0,,,2585,1,forward checking
+31,1235710,1143,4.4,"ILS + CP, conflict heuristic (final)",ils,58,103.0170830199495,True,True,True,459,446,0,,,2585,1,forward checking
+32,211204,3589,2.2,ILS random refill (no CP),ils,56,40.89591698721051,True,True,True,0,0,0,,,1330,0,local search
+32,211204,3589,2.2,"ILS + CP, fewest options first",ils,56,40.99233297165483,True,True,True,0,0,0,,,1330,0,local search
+32,211204,3589,2.2,"ILS + CP, fewest options, 20000 calls",ils,56,41.47070797625929,True,True,True,0,0,0,,,1330,0,local search
+32,211204,3589,2.2,"ILS + CP, conflict heuristic (final)",ils,56,42.255791020579636,True,True,True,0,0,0,,,1330,0,local search
+33,1667587,2208,2.6,ILS random refill (no CP),ils,58,5000.064332969487,False,False,False,0,0,0,,,159760,98,
+33,1667587,2208,2.6,"ILS + CP, fewest options first",ils,58,67.70699995104223,True,True,True,90,37,0,,,2056,1,forward checking
+33,1667587,2208,2.6,"ILS + CP, fewest options, 20000 calls",ils,58,67.57749989628792,True,True,True,90,37,0,,,2056,1,forward checking
+33,1667587,2208,2.6,"ILS + CP, conflict heuristic (final)",ils,58,79.33179195970297,True,True,True,315,289,0,,,2056,1,forward checking
+34,1930883,8846,2.3,ILS random refill (no CP),ils,55,71.38979202136397,True,True,True,0,0,0,,,2358,0,local search
+34,1930883,8846,2.3,"ILS + CP, fewest options first",ils,55,70.35570906009525,True,True,True,0,0,0,,,2358,0,local search
+34,1930883,8846,2.3,"ILS + CP, fewest options, 20000 calls",ils,55,70.59283403214067,True,True,True,0,0,0,,,2358,0,local search
+34,1930883,8846,2.3,"ILS + CP, conflict heuristic (final)",ils,55,72.15504092164338,True,True,True,0,0,0,,,2358,0,local search
+35,2666310,8462,2.7,ILS random refill (no CP),ils,56,5000.062457984313,False,False,False,0,0,0,,,160361,96,
+35,2666310,8462,2.7,"ILS + CP, fewest options first",ils,56,98.23466604575515,True,True,True,144,92,0,,,3017,1,forward checking
+35,2666310,8462,2.7,"ILS + CP, fewest options, 20000 calls",ils,56,98.12420792877674,True,True,True,144,92,0,,,3017,1,forward checking
+35,2666310,8462,2.7,"ILS + CP, conflict heuristic (final)",ils,56,99.47495895903558,True,True,True,79,24,0,,,3017,1,forward checking
+36,856136,7450,4.0,ILS random refill (no CP),ils,56,4696.333499974571,True,True,True,0,0,0,,,153433,92,local search
+36,856136,7450,4.0,"ILS + CP, fewest options first",ils,56,67.94558290857822,True,True,True,475,462,0,,,1907,1,forward checking
+36,856136,7450,4.0,"ILS + CP, fewest options, 20000 calls",ils,56,67.57525005377829,True,True,True,475,462,0,,,1907,1,forward checking
+36,856136,7450,4.0,"ILS + CP, conflict heuristic (final)",ils,56,70.2729590702802,True,True,True,374,357,0,,,1907,1,forward checking
+37,1106854,9667,5.5,ILS random refill (no CP),ils,56,649.1018750239164,True,True,True,0,0,0,,,21436,11,local search
+37,1106854,9667,5.5,"ILS + CP, fewest options first",ils,56,104.02662504930049,True,True,True,1443,1553,0,,,2467,1,forward checking
+37,1106854,9667,5.5,"ILS + CP, fewest options, 20000 calls",ils,56,103.80874993279576,True,True,True,1443,1553,0,,,2467,1,forward checking
+37,1106854,9667,5.5,"ILS + CP, conflict heuristic (final)",ils,56,96.68791701551527,True,True,True,558,558,0,,,2467,1,forward checking
+38,124589,6408,4.6,ILS random refill (no CP),ils,56,5000.0852920347825,False,False,False,0,0,0,,,160622,98,
+38,124589,6408,4.6,"ILS + CP, fewest options first",ils,56,73.17670900374651,True,True,True,748,758,0,,,1924,1,forward checking
+38,124589,6408,4.6,"ILS + CP, fewest options, 20000 calls",ils,56,73.31958296708763,True,True,True,748,758,0,,,1924,1,forward checking
+38,124589,6408,4.6,"ILS + CP, conflict heuristic (final)",ils,56,68.93416703678668,True,True,True,293,275,0,,,1924,1,forward checking
+39,220151,8101,2.6,ILS random refill (no CP),ils,58,2301.2908750679344,True,True,True,0,0,0,,,73128,43,local search
+39,220151,8101,2.6,"ILS + CP, fewest options first",ils,58,63.02800006233156,True,True,True,215,165,0,,,1857,1,forward checking
+39,220151,8101,2.6,"ILS + CP, fewest options, 20000 calls",ils,58,63.68108303286135,True,True,True,215,165,0,,,1857,1,forward checking
+39,220151,8101,2.6,"ILS + CP, conflict heuristic (final)",ils,58,70.49549999646842,True,True,True,330,305,0,,,1857,1,forward checking
+40,555030,6268,5.1,ILS random refill (no CP),ils,59,241.7985419742763,True,True,True,0,0,0,,,7914,3,local search
+40,555030,6268,5.1,"ILS + CP, fewest options first",ils,59,81.22537494637072,True,True,True,848,871,0,,,1984,1,forward checking
+40,555030,6268,5.1,"ILS + CP, fewest options, 20000 calls",ils,59,80.11933299712837,True,True,True,848,871,0,,,1984,1,forward checking
+40,555030,6268,5.1,"ILS + CP, conflict heuristic (final)",ils,59,93.52975001093,True,True,True,711,734,0,,,1984,1,forward checking
+41,961427,9978,4.4,ILS random refill (no CP),ils,56,911.0310829710215,True,True,True,0,0,0,,,29026,15,local search
+41,961427,9978,4.4,"ILS + CP, fewest options first",ils,56,125.46237499918789,True,True,True,1370,1428,0,,,3083,1,forward checking
+41,961427,9978,4.4,"ILS + CP, fewest options, 20000 calls",ils,56,125.40241703391075,True,True,True,1370,1428,0,,,3083,1,forward checking
+41,961427,9978,4.4,"ILS + CP, conflict heuristic (final)",ils,56,100.34095903392881,True,True,True,130,84,0,,,3083,1,forward checking
+42,2653361,8428,5.4,ILS random refill (no CP),ils,56,2784.352165996097,True,True,True,0,0,0,,,93254,55,local search
+42,2653361,8428,5.4,"ILS + CP, fewest options first",ils,56,63.360749976709485,True,True,True,107,53,0,,,2024,1,forward checking
+42,2653361,8428,5.4,"ILS + CP, fewest options, 20000 calls",ils,56,63.96408297587186,True,True,True,107,53,0,,,2024,1,forward checking
+42,2653361,8428,5.4,"ILS + CP, conflict heuristic (final)",ils,56,69.3797079147771,True,True,True,227,186,0,,,2024,1,forward checking
+43,2049838,2686,4.2,ILS random refill (no CP),ils,58,5000.065417028964,False,False,False,0,0,0,,,162647,100,
+43,2049838,2686,4.2,"ILS + CP, fewest options first",ils,58,103.51270798128098,True,True,True,1924,2023,0,,,1922,1,forward checking
+43,2049838,2686,4.2,"ILS + CP, fewest options, 20000 calls",ils,58,101.97141696698964,True,True,True,1924,2023,0,,,1922,1,forward checking
+43,2049838,2686,4.2,"ILS + CP, conflict heuristic (final)",ils,58,78.68941593915224,True,True,True,427,404,0,,,1922,1,forward checking
+44,2197721,9790,3.2,ILS random refill (no CP),ils,56,231.02908302098513,True,True,True,0,0,0,,,7413,2,local search
+44,2197721,9790,3.2,"ILS + CP, fewest options first",ils,56,99.43658299744129,True,True,True,223,172,0,,,3026,1,forward checking
+44,2197721,9790,3.2,"ILS + CP, fewest options, 20000 calls",ils,56,99.47858308441937,True,True,True,223,172,0,,,3026,1,forward checking
+44,2197721,9790,3.2,"ILS + CP, conflict heuristic (final)",ils,56,97.71258302498609,True,True,True,75,22,0,,,3026,1,forward checking
+45,622430,1173,4.2,ILS random refill (no CP),ils,56,5000.0862499000505,False,False,False,0,0,0,,,163690,100,
+45,622430,1173,4.2,"ILS + CP, fewest options first",ils,56,101.62354190833867,True,True,True,368,336,0,,,2961,1,forward checking
+45,622430,1173,4.2,"ILS + CP, fewest options, 20000 calls",ils,56,103.32929098512977,True,True,True,368,336,0,,,2961,1,forward checking
+45,622430,1173,4.2,"ILS + CP, conflict heuristic (final)",ils,56,112.12666693609208,True,True,True,483,468,0,,,2961,1,forward checking
+46,2699513,4587,3.6,ILS random refill (no CP),ils,56,125.6355409277603,True,True,True,0,0,0,,,4150,1,local search
+46,2699513,4587,3.6,"ILS + CP, fewest options first",ils,56,81.27320802304894,True,True,True,243,195,0,,,2476,1,forward checking
+46,2699513,4587,3.6,"ILS + CP, fewest options, 20000 calls",ils,56,81.91691595129669,True,True,True,243,195,0,,,2476,1,forward checking
+46,2699513,4587,3.6,"ILS + CP, conflict heuristic (final)",ils,56,83.6685000685975,True,True,True,202,165,0,,,2476,1,forward checking
+47,872351,9498,4.3,ILS random refill (no CP),ils,58,5000.0709590967745,False,False,False,0,0,0,,,156466,95,
+47,872351,9498,4.3,"ILS + CP, fewest options first",ils,58,5000.341041944921,False,False,False,2119,2187,0,,,152373,93,
+47,872351,9498,4.3,"ILS + CP, fewest options, 20000 calls",ils,58,146.62995794788003,True,True,True,2771,2964,0,,,2839,1,forward checking
+47,872351,9498,4.3,"ILS + CP, conflict heuristic (final)",ils,58,149.73295794334263,True,True,True,1576,1697,0,,,2839,1,forward checking
+48,868932,7201,4.8,ILS random refill (no CP),ils,59,5000.06883405149,False,False,False,0,0,0,,,156502,95,
+48,868932,7201,4.8,"ILS + CP, fewest options first",ils,59,112.52650001551956,True,True,True,237,194,0,,,3356,1,forward checking
+48,868932,7201,4.8,"ILS + CP, fewest options, 20000 calls",ils,59,112.8919170005247,True,True,True,237,194,0,,,3356,1,forward checking
+48,868932,7201,4.8,"ILS + CP, conflict heuristic (final)",ils,59,111.30579200107604,True,True,True,98,44,0,,,3356,1,forward checking
+49,1183342,6653,2.7,ILS random refill (no CP),ils,56,484.2135419603437,True,True,True,0,0,0,,,15023,6,local search
+49,1183342,6653,2.7,"ILS + CP, fewest options first",ils,56,114.28679199889302,True,True,True,1347,1399,0,,,2690,1,forward checking
+49,1183342,6653,2.7,"ILS + CP, fewest options, 20000 calls",ils,56,115.7097090035677,True,True,True,1347,1399,0,,,2690,1,forward checking
+49,1183342,6653,2.7,"ILS + CP, conflict heuristic (final)",ils,56,94.98458402231336,True,True,True,232,190,0,,,2690,1,forward checking
+50,227468,7043,4.2,ILS random refill (no CP),ils,55,5000.061666010879,False,False,False,0,0,0,,,165282,100,
+50,227468,7043,4.2,"ILS + CP, fewest options first",ils,55,86.44208405166864,True,True,True,797,799,0,,,2302,1,forward checking
+50,227468,7043,4.2,"ILS + CP, fewest options, 20000 calls",ils,55,87.0403329608962,True,True,True,797,799,0,,,2302,1,forward checking
+50,227468,7043,4.2,"ILS + CP, conflict heuristic (final)",ils,55,85.29925008770078,True,True,True,380,364,0,,,2302,1,forward checking

@@ -1,0 +1,151 @@
+test_number,puzzle_name,dataset_row,rating,model,algorithm,empty_cells,execution_time_ms,solved,valid,matches_known_solution,recursive_calls,backtrack_steps,forward_steps,sa_iterations,reheats,ils_steps,perturbations,solved_by
+1,267175,7329,2.3,ILS (final),ils,57,81.41874999273568,True,True,True,56,6,0,,,1911,1,forward checking
+1,267175,7329,2.3,CONFLICT + LCV (interim),csp,57,8.322124951519072,True,True,True,168,123,180,,,,,
+1,267175,7329,2.3,MRV + LCV (baseline),csp,57,14.121874934062362,True,True,True,482,464,521,,,,,
+2,2934729,5291,2.2,ILS (final),ils,56,66.35316601023078,True,True,True,0,0,0,,,2111,0,local search
+2,2934729,5291,2.2,CONFLICT + LCV (interim),csp,56,3.353041014634073,True,True,True,72,18,74,,,,,
+2,2934729,5291,2.2,MRV + LCV (baseline),csp,56,1.7323329811915755,True,True,True,57,0,56,,,,,
+3,1423912,647,4.5,ILS (final),ils,57,68.83395800832659,True,True,True,66,16,0,,,2079,1,forward checking
+3,1423912,647,4.5,CONFLICT + LCV (interim),csp,57,4.716749885119498,True,True,True,98,45,102,,,,,
+3,1423912,647,4.5,MRV + LCV (baseline),csp,57,14.241665950976312,True,True,True,443,414,471,,,,,
+4,720645,3428,2.0,ILS (final),ils,56,110.07766600232571,True,True,True,103,51,0,,,3496,1,forward checking
+4,720645,3428,2.0,CONFLICT + LCV (interim),csp,56,2.9846669640392065,True,True,True,63,8,64,,,,,
+4,720645,3428,2.0,MRV + LCV (baseline),csp,56,2.5249170139431953,True,True,True,85,30,86,,,,,
+5,1775043,3585,4.5,ILS (final),ils,57,120.42795901652426,True,True,True,344,321,0,,,3383,1,forward checking
+5,1775043,3585,4.5,CONFLICT + LCV (interim),csp,57,35.37291707471013,True,True,True,696,727,784,,,,,
+5,1775043,3585,4.5,MRV + LCV (baseline),csp,57,46.46329197566956,True,True,True,1525,1620,1677,,,,,
+6,1259180,1159,3.5,ILS (final),ils,55,77.32675003353506,True,True,True,252,217,0,,,2080,1,forward checking
+6,1259180,1159,3.5,CONFLICT + LCV (interim),csp,55,15.965916914865375,True,True,True,325,300,355,,,,,
+6,1259180,1159,3.5,MRV + LCV (baseline),csp,55,55.38391601294279,True,True,True,1826,1909,1964,,,,,
+7,601723,1586,2.4,ILS (final),ils,57,99.85762496944517,True,True,True,247,206,0,,,2649,1,forward checking
+7,601723,1586,2.4,CONFLICT + LCV (interim),csp,57,9.51137498486787,True,True,True,223,178,235,,,,,
+7,601723,1586,2.4,MRV + LCV (baseline),csp,57,2.072041970677674,True,True,True,58,0,57,,,,,
+8,1172716,8890,2.3,ILS (final),ils,58,129.60679200477898,True,True,True,86,31,0,,,3933,1,forward checking
+8,1172716,8890,2.3,CONFLICT + LCV (interim),csp,58,3.973957966081798,True,True,True,86,31,89,,,,,
+8,1172716,8890,2.3,MRV + LCV (baseline),csp,58,3.5092909820377827,True,True,True,101,48,106,,,,,
+9,2414761,1732,2.0,ILS (final),ils,55,91.24220802914351,True,True,True,304,287,0,,,2302,1,forward checking
+9,2414761,1732,2.0,CONFLICT + LCV (interim),csp,55,14.102208078838885,True,True,True,307,287,342,,,,,
+9,2414761,1732,2.0,MRV + LCV (baseline),csp,55,3.0936250695958734,True,True,True,67,14,69,,,,,
+10,749853,5422,2.2,ILS (final),ils,58,90.1045419741422,True,True,True,125,75,0,,,2604,1,forward checking
+10,749853,5422,2.2,CONFLICT + LCV (interim),csp,58,5.5677080526947975,True,True,True,111,59,117,,,,,
+10,749853,5422,2.2,MRV + LCV (baseline),csp,58,15.63566701952368,True,True,True,488,481,539,,,,,
+11,1014170,9354,3.0,ILS (final),ils,57,62.86833400372416,True,True,True,58,0,0,,,1841,1,forward checking
+11,1014170,9354,3.0,CONFLICT + LCV (interim),csp,57,7.09995802026242,True,True,True,168,122,179,,,,,
+11,1014170,9354,3.0,MRV + LCV (baseline),csp,57,2.3384999949485064,True,True,True,66,9,66,,,,,
+12,161647,227,4.5,ILS (final),ils,57,131.4398329705,True,True,True,108,55,0,,,4060,1,forward checking
+12,161647,227,4.5,CONFLICT + LCV (interim),csp,57,29.73979094531387,True,True,True,644,641,698,,,,,
+12,161647,227,4.5,MRV + LCV (baseline),csp,57,7.946541998535395,True,True,True,265,222,279,,,,,
+13,2768839,6390,4.5,ILS (final),ils,58,132.5700409943238,True,True,True,59,0,0,,,4154,1,forward checking
+13,2768839,6390,4.5,CONFLICT + LCV (interim),csp,58,55.3561249980703,True,True,True,1143,1208,1266,,,,,
+13,2768839,6390,4.5,MRV + LCV (baseline),csp,58,225.9141670074314,True,True,True,7358,8015,8073,,,,,
+14,1378325,8870,4.2,ILS (final),ils,55,86.494707968086,True,True,True,357,335,0,,,2313,1,forward checking
+14,1378325,8870,4.2,CONFLICT + LCV (interim),csp,55,10.909541044384241,True,True,True,239,205,260,,,,,
+14,1378325,8870,4.2,MRV + LCV (baseline),csp,55,12.188791995868087,True,True,True,416,407,462,,,,,
+15,2432089,6388,2.7,ILS (final),ils,57,121.76183296833187,True,True,True,623,611,0,,,3085,1,forward checking
+15,2432089,6388,2.7,CONFLICT + LCV (interim),csp,57,21.01062494330108,True,True,True,426,396,453,,,,,
+15,2432089,6388,2.7,MRV + LCV (baseline),csp,57,3.3453749492764473,True,True,True,104,50,107,,,,,
+16,415123,9938,2.1,ILS (final),ils,58,127.2942089708522,True,True,True,99,45,0,,,3731,1,forward checking
+16,415123,9938,2.1,CONFLICT + LCV (interim),csp,58,18.151499913074076,True,True,True,356,336,394,,,,,
+16,415123,9938,2.1,MRV + LCV (baseline),csp,58,21.526374970562756,True,True,True,735,746,804,,,,,
+17,1529564,6095,4.1,ILS (final),ils,57,102.10287501104176,True,True,True,289,257,0,,,2853,1,forward checking
+17,1529564,6095,4.1,CONFLICT + LCV (interim),csp,57,23.52183300536126,True,True,True,482,463,520,,,,,
+17,1529564,6095,4.1,MRV + LCV (baseline),csp,57,120.59562501963228,True,True,True,4116,4431,4488,,,,,
+18,1490272,222,3.2,ILS (final),ils,56,63.67125001270324,True,True,True,94,42,0,,,1944,1,forward checking
+18,1490272,222,3.2,CONFLICT + LCV (interim),csp,56,2.6255410630255938,True,True,True,57,0,56,,,,,
+18,1490272,222,3.2,MRV + LCV (baseline),csp,56,13.70741706341505,True,True,True,434,411,467,,,,,
+19,499204,7022,2.9,ILS (final),ils,59,155.79562494531274,True,True,True,837,849,0,,,3792,1,forward checking
+19,499204,7022,2.9,CONFLICT + LCV (interim),csp,59,38.76537492033094,True,True,True,856,872,931,,,,,
+19,499204,7022,2.9,MRV + LCV (baseline),csp,59,125.63154194504023,True,True,True,4103,4449,4508,,,,,
+20,1696219,5445,2.5,ILS (final),ils,58,117.36949998885393,True,True,True,1003,1067,0,,,2468,1,forward checking
+20,1696219,5445,2.5,CONFLICT + LCV (interim),csp,58,12.993082986213267,True,True,True,277,247,305,,,,,
+20,1696219,5445,2.5,MRV + LCV (baseline),csp,58,8.447667001746595,True,True,True,233,201,259,,,,,
+21,242962,7614,4.6,ILS (final),ils,56,112.73462499957532,True,True,True,1146,1205,0,,,2192,1,forward checking
+21,242962,7614,4.6,CONFLICT + LCV (interim),csp,56,56.33262498304248,True,True,True,1130,1187,1243,,,,,
+21,242962,7614,4.6,MRV + LCV (baseline),csp,56,107.23712504841387,True,True,True,3569,3784,3840,,,,,
+22,2496088,6621,5.0,ILS (final),ils,58,84.79129197075963,True,True,True,358,327,0,,,2047,1,forward checking
+22,2496088,6621,5.0,CONFLICT + LCV (interim),csp,58,6.129708024673164,True,True,True,126,75,133,,,,,
+22,2496088,6621,5.0,MRV + LCV (baseline),csp,58,11.620624922215939,True,True,True,402,371,429,,,,,
+23,962707,1183,5.0,ILS (final),ils,57,74.5081250788644,True,True,True,315,282,0,,,2042,1,forward checking
+23,962707,1183,5.0,CONFLICT + LCV (interim),csp,57,2.7182080084457994,True,True,True,61,4,61,,,,,
+23,962707,1183,5.0,MRV + LCV (baseline),csp,57,15.560041996650398,True,True,True,500,483,540,,,,,
+24,1758085,345,5.1,ILS (final),ils,58,97.93725004419684,True,True,True,724,746,0,,,2128,1,forward checking
+24,1758085,345,5.1,CONFLICT + LCV (interim),csp,58,40.47229199204594,True,True,True,836,873,931,,,,,
+24,1758085,345,5.1,MRV + LCV (baseline),csp,58,32.74266701191664,True,True,True,1094,1137,1195,,,,,
+25,2448521,5143,2.3,ILS (final),ils,56,72.57750001735985,True,True,True,224,181,0,,,2050,1,forward checking
+25,2448521,5143,2.3,CONFLICT + LCV (interim),csp,56,28.82000000681728,True,True,True,610,604,660,,,,,
+25,2448521,5143,2.3,MRV + LCV (baseline),csp,56,42.32958296779543,True,True,True,1419,1476,1532,,,,,
+26,660425,4285,4.1,ILS (final),ils,55,80.64533304423094,True,True,True,310,283,0,,,2221,1,forward checking
+26,660425,4285,4.1,CONFLICT + LCV (interim),csp,55,3.1195420306175947,True,True,True,65,11,66,,,,,
+26,660425,4285,4.1,MRV + LCV (baseline),csp,55,1.9208749290555716,True,True,True,63,8,63,,,,,
+27,898894,8968,2.2,ILS (final),ils,56,70.4906249884516,True,True,True,95,41,0,,,2220,1,forward checking
+27,898894,8968,2.2,CONFLICT + LCV (interim),csp,56,2.9815409798175097,True,True,True,68,13,69,,,,,
+27,898894,8968,2.2,MRV + LCV (baseline),csp,56,5.66549994982779,True,True,True,156,107,163,,,,,
+28,1960150,1658,3.3,ILS (final),ils,56,75.03129204269499,True,True,True,485,471,0,,,1786,1,forward checking
+28,1960150,1658,3.3,CONFLICT + LCV (interim),csp,56,21.842709043994546,True,True,True,451,432,488,,,,,
+28,1960150,1658,3.3,MRV + LCV (baseline),csp,56,21.922625019215047,True,True,True,650,648,704,,,,,
+29,2486499,3045,2.2,ILS (final),ils,55,60.093041975051165,True,True,True,55,6,0,,,2043,1,forward checking
+29,2486499,3045,2.2,CONFLICT + LCV (interim),csp,55,6.158125004731119,True,True,True,141,92,147,,,,,
+29,2486499,3045,2.2,MRV + LCV (baseline),csp,55,4.325790912844241,True,True,True,147,98,153,,,,,
+30,2368854,9281,3.2,ILS (final),ils,56,113.94874996040016,True,True,True,157,109,0,,,3524,1,forward checking
+30,2368854,9281,3.2,CONFLICT + LCV (interim),csp,56,10.669167037121952,True,True,True,214,170,226,,,,,
+30,2368854,9281,3.2,MRV + LCV (baseline),csp,56,2.767500001937151,True,True,True,77,23,79,,,,,
+31,1235710,1143,4.4,ILS (final),ils,58,105.80970800947398,True,True,True,459,446,0,,,2585,1,forward checking
+31,1235710,1143,4.4,CONFLICT + LCV (interim),csp,58,15.949334017932415,True,True,True,363,337,395,,,,,
+31,1235710,1143,4.4,MRV + LCV (baseline),csp,58,36.64524992927909,True,True,True,1221,1262,1320,,,,,
+32,211204,3589,2.2,ILS (final),ils,56,41.65558307431638,True,True,True,0,0,0,,,1330,0,local search
+32,211204,3589,2.2,CONFLICT + LCV (interim),csp,56,6.938915932551026,True,True,True,119,70,126,,,,,
+32,211204,3589,2.2,MRV + LCV (baseline),csp,56,14.214582974091172,True,True,True,457,432,488,,,,,
+33,1667587,2208,2.6,ILS (final),ils,58,81.35824999772012,True,True,True,315,289,0,,,2056,1,forward checking
+33,1667587,2208,2.6,CONFLICT + LCV (interim),csp,58,14.498917036689818,True,True,True,312,282,340,,,,,
+33,1667587,2208,2.6,MRV + LCV (baseline),csp,58,37.26849996019155,True,True,True,1267,1346,1404,,,,,
+34,1930883,8846,2.3,ILS (final),ils,55,72.56070908624679,True,True,True,0,0,0,,,2358,0,local search
+34,1930883,8846,2.3,CONFLICT + LCV (interim),csp,55,9.890916990116239,True,True,True,201,166,221,,,,,
+34,1930883,8846,2.3,MRV + LCV (baseline),csp,55,43.03612501826137,True,True,True,1401,1436,1491,,,,,
+35,2666310,8462,2.7,ILS (final),ils,56,100.32299999147654,True,True,True,79,24,0,,,3017,1,forward checking
+35,2666310,8462,2.7,CONFLICT + LCV (interim),csp,56,17.84045889507979,True,True,True,382,355,411,,,,,
+35,2666310,8462,2.7,MRV + LCV (baseline),csp,56,24.488833034411073,True,True,True,793,790,846,,,,,
+36,856136,7450,4.0,ILS (final),ils,56,72.69983401056379,True,True,True,374,357,0,,,1907,1,forward checking
+36,856136,7450,4.0,CONFLICT + LCV (interim),csp,56,22.767082904465497,True,True,True,458,455,511,,,,,
+36,856136,7450,4.0,MRV + LCV (baseline),csp,56,7.3113749967888,True,True,True,233,192,248,,,,,
+37,1106854,9667,5.5,ILS (final),ils,56,96.18291596416384,True,True,True,558,558,0,,,2467,1,forward checking
+37,1106854,9667,5.5,CONFLICT + LCV (interim),csp,56,12.490125023759902,True,True,True,251,217,273,,,,,
+37,1106854,9667,5.5,MRV + LCV (baseline),csp,56,54.58691599778831,True,True,True,1873,2056,2112,,,,,
+38,124589,6408,4.6,ILS (final),ils,56,70.40641608182341,True,True,True,293,275,0,,,1924,1,forward checking
+38,124589,6408,4.6,CONFLICT + LCV (interim),csp,56,7.6560829766094685,True,True,True,167,129,185,,,,,
+38,124589,6408,4.6,MRV + LCV (baseline),csp,56,29.796999995596707,True,True,True,956,985,1041,,,,,
+39,220151,8101,2.6,ILS (final),ils,58,71.23358396347612,True,True,True,330,305,0,,,1857,1,forward checking
+39,220151,8101,2.6,CONFLICT + LCV (interim),csp,58,22.702667047269642,True,True,True,476,469,527,,,,,
+39,220151,8101,2.6,MRV + LCV (baseline),csp,58,16.328084049746394,True,True,True,556,538,596,,,,,
+40,555030,6268,5.1,ILS (final),ils,59,93.6499999370426,True,True,True,711,734,0,,,1984,1,forward checking
+40,555030,6268,5.1,CONFLICT + LCV (interim),csp,59,4.086499917320907,True,True,True,81,25,84,,,,,
+40,555030,6268,5.1,MRV + LCV (baseline),csp,59,4.405083949677646,True,True,True,134,79,138,,,,,
+41,961427,9978,4.4,ILS (final),ils,56,103.166832937859,True,True,True,130,84,0,,,3083,1,forward checking
+41,961427,9978,4.4,CONFLICT + LCV (interim),csp,56,5.212250049225986,True,True,True,121,71,127,,,,,
+41,961427,9978,4.4,MRV + LCV (baseline),csp,56,37.56216599140316,True,True,True,1270,1322,1378,,,,,
+42,2653361,8428,5.4,ILS (final),ils,56,70.50337502732873,True,True,True,227,186,0,,,2024,1,forward checking
+42,2653361,8428,5.4,CONFLICT + LCV (interim),csp,56,12.915916973724961,True,True,True,274,235,291,,,,,
+42,2653361,8428,5.4,MRV + LCV (baseline),csp,56,12.144874897785485,True,True,True,408,379,435,,,,,
+43,2049838,2686,4.2,ILS (final),ils,58,80.64495900180191,True,True,True,427,404,0,,,1922,1,forward checking
+43,2049838,2686,4.2,CONFLICT + LCV (interim),csp,58,22.879708907566965,True,True,True,455,434,492,,,,,
+43,2049838,2686,4.2,MRV + LCV (baseline),csp,58,56.63762497715652,True,True,True,1913,2012,2070,,,,,
+44,2197721,9790,3.2,ILS (final),ils,56,99.69162498600781,True,True,True,75,22,0,,,3026,1,forward checking
+44,2197721,9790,3.2,CONFLICT + LCV (interim),csp,56,3.81949997972697,True,True,True,73,19,75,,,,,
+44,2197721,9790,3.2,MRV + LCV (baseline),csp,56,17.464709002524614,True,True,True,549,525,581,,,,,
+45,622430,1173,4.2,ILS (final),ils,56,111.70745897106826,True,True,True,483,468,0,,,2961,1,forward checking
+45,622430,1173,4.2,CONFLICT + LCV (interim),csp,56,21.509125013835728,True,True,True,475,459,515,,,,,
+45,622430,1173,4.2,MRV + LCV (baseline),csp,56,10.067292023450136,True,True,True,340,306,362,,,,,
+46,2699513,4587,3.6,ILS (final),ils,56,84.33616603724658,True,True,True,202,165,0,,,2476,1,forward checking
+46,2699513,4587,3.6,CONFLICT + LCV (interim),csp,56,8.908875053748488,True,True,True,191,151,207,,,,,
+46,2699513,4587,3.6,MRV + LCV (baseline),csp,56,8.800709038041532,True,True,True,243,195,251,,,,,
+47,872351,9498,4.3,ILS (final),ils,58,150.79920797143131,True,True,True,1576,1697,0,,,2839,1,forward checking
+47,872351,9498,4.3,CONFLICT + LCV (interim),csp,58,54.8190000699833,True,True,True,1144,1207,1265,,,,,
+47,872351,9498,4.3,MRV + LCV (baseline),csp,58,76.59341604448855,True,True,True,2482,2646,2704,,,,,
+48,868932,7201,4.8,ILS (final),ils,59,111.25625006388873,True,True,True,98,44,0,,,3356,1,forward checking
+48,868932,7201,4.8,CONFLICT + LCV (interim),csp,59,52.77312500402331,True,True,True,1120,1191,1250,,,,,
+48,868932,7201,4.8,MRV + LCV (baseline),csp,59,20.687083015218377,True,True,True,632,637,696,,,,,
+49,1183342,6653,2.7,ILS (final),ils,56,94.68466695398092,True,True,True,232,190,0,,,2690,1,forward checking
+49,1183342,6653,2.7,CONFLICT + LCV (interim),csp,56,13.101499993354082,True,True,True,266,231,287,,,,,
+49,1183342,6653,2.7,MRV + LCV (baseline),csp,56,14.812125009484589,True,True,True,517,505,561,,,,,
+50,227468,7043,4.2,ILS (final),ils,55,84.71408300101757,True,True,True,380,364,0,,,2302,1,forward checking
+50,227468,7043,4.2,CONFLICT + LCV (interim),csp,55,18.055208027362823,True,True,True,390,376,431,,,,,
+50,227468,7043,4.2,MRV + LCV (baseline),csp,55,25.230915984138846,True,True,True,790,791,846,,,,,
