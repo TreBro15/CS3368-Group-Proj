@@ -43,8 +43,10 @@ def choose_models():
         print("1. All CSP configurations")
         print("2. Simulated Annealing (SA)")
         print("3. All (CSP configurations + SA)")
-        choice= input("Enter 1, 2, or 3: ").strip()
-        if choice in ("1", "2", "3"):
+        print("4. Min-conflicts ILS vs interim heuristics (Jacob)")
+        print("5. ILS versions (Jacob)")
+        choice = input("Enter 1, 2, 3, 4, or 5: ").strip()
+        if choice in ("1", "2", "3", "4", "5"):
             break
         print("Invalid choice. Try again.")
 
@@ -55,15 +57,40 @@ def choose_models():
         models.append({"name": "SA", "variable_heuristic": "mrv", "value_heuristic": "lcv",
                        "use_arc_consistency": True, "algorithm": "sa"})
         sa_name = input("SA results name, saved as data/<name>.csv and .png (blank for sa_benchmark): ").strip() or "sa_benchmark"
-    return models, sa_name
 
-def run_solver(solver, algorithm):
+
+    # Jacob: min-conflicts ILS [3], saved to its own csv so team results aren't overwritten
+    ils_name= None
+    if choice == "4":
+        models.append({"name": "ILS (final)", "variable_heuristic": "conflict", "value_heuristic": "lcv",
+                       "use_arc_consistency": False, "algorithm": "ils", "options": {}})
+        models.append({"name": "CONFLICT + LCV (interim)", "variable_heuristic": "conflict", "value_heuristic": "lcv",
+                       "use_arc_consistency": False, "algorithm": "csp"})
+        models.append({"name": "MRV + LCV (baseline)", "variable_heuristic": "mrv", "value_heuristic": "lcv",
+                       "use_arc_consistency": False, "algorithm": "csp"})
+    if choice == "5":
+        versions= [
+            ("ILS random refill (no CP)", {"use_cp": False}),
+            ("ILS + CP, fewest options first", {"fc_heuristic": "mrv"}),
+            ("ILS + CP, fewest options, 20000 calls", {"fc_heuristic": "mrv", "fc_call_limit": 20000}),
+            ("ILS + CP, conflict heuristic (final)", {}),
+        ]
+        for name, options in versions:
+            models.append({"name": name, "variable_heuristic": "conflict", "value_heuristic": "lcv",
+                           "use_arc_consistency": False, "algorithm": "ils", "options": options})
+    if choice in ("4", "5"):
+        ils_name = input("ILS results name, saved as data/<name>.csv (blank for ils_benchmark): ").strip() or "ils_benchmark"
+    return models, sa_name, ils_name
+
+def run_solver(solver, algorithm, options=None):
     """Run the selected solver and return its result and elapsed time."""
     start_time = time.perf_counter()
     if algorithm == "csp":
         result = solver.solve()
     elif algorithm == "sa":
         result = solver.solve_sa()
+    elif algorithm == "ils":
+        result = solver.solve_ils(**options)
     else:
         raise ValueError(f"Unsupported solver algorithm: {algorithm}")
     return result, time.perf_counter() - start_time
@@ -524,6 +551,9 @@ def export_results_to_csv(results, filename="sudoku_benchmark.csv"):
     "forward_steps",
     "sa_iterations",
     "reheats",
+    "ils_steps",
+    "perturbations",
+    "solved_by",
     ]
 
     with output_path.open("w", newline="", encoding="utf-8") as csv_file:
@@ -780,7 +810,7 @@ if __name__ == "__main__":
         seed,
     ) = get_user_settings()
 
-    models, sa_name = choose_models()
+    models, sa_name, ils_name = choose_models()
 
     print("\n--- Models Selected ---")
     for model in models:
@@ -848,7 +878,9 @@ if __name__ == "__main__":
             )
 
             algorithm= model["algorithm"]
-            solved, elapsed_time = run_solver(solver, algorithm)
+            # ILS is random, so each puzzle gets its own fixed seed (repeatable runs)
+            options= dict(model.get("options", {}), seed=test_number)
+            solved, elapsed_time = run_solver(solver, algorithm, options)
 
             valid = (
                 solved and is_valid_solution(solver.grid, puzzle)
@@ -877,12 +909,20 @@ if __name__ == "__main__":
                 # for SA recursive_calls > 0 means it fell back to backtracking
                 "sa_iterations": solver.sa_iterations if algorithm == "sa" else None,
                 "reheats": solver.reheats if algorithm == "sa" else None,
+                "ils_steps": solver.ils_steps if algorithm == "ils" else None,
+                "perturbations": solver.perturbations if algorithm == "ils" else None,
+                "solved_by": solver.solved_by if algorithm == "ils" else None,
             }
 
             results.append(result)
 
             if algorithm == "sa":
                 print(f"{model['name']:<25} {elapsed_time * 1000:>10.3f} ms | Reheats: {solver.reheats:>7} | Swaps: {solver.sa_iterations:>9} | Solved: {solved}")
+                continue
+
+
+            if algorithm == "ils":
+                print(f"{model['name']:<38} {elapsed_time * 1000:>10.3f} ms | Refills: {solver.perturbations:>3} | By: {solver.solved_by} | Solved: {solved}")
                 continue
 
             print(
@@ -894,6 +934,9 @@ if __name__ == "__main__":
             )
 
     # Export and visualize results.
+    if ils_name:
+        export_results_to_csv(results, f"{ils_name}.csv")
+        results = []
     csp_results= [r for r in results if r["algorithm"] == "csp"]
     sa_results= [r for r in results if r["algorithm"] == "sa"]
     if csp_results:
