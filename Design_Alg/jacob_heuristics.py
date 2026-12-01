@@ -124,3 +124,69 @@ def swap_change(grid, a, b):
 
 def swap_key(a, b):
     return (a,b) if a<b else (b,a)
+
+def min_conflicts_search(self, grid, fixed, rng, deadline, iteration_limit, accept_prob, tabu_tenure):
+    #paper Algorithm 1: min-conflicts with a tabu list
+    current=ils_cost(grid)
+    best=current
+    best_grid=[row[:] for row in grid]
+    tabu={}          #swap -> step when it is allowed again
+    step=0
+    no_improve=0
+
+    while best>0 and no_improve<iteration_limit and time.perf_counter()<deadline:
+        step += 1
+        self.ils_steps += 1
+
+        #1. pick a random cell that is in conflict
+        in_conflict=conflicting_cells(grid, fixed)
+        if not in_conflict:
+            break
+        cell=rng.choice(in_conflict)
+
+        #2. try a swap with every other unfixed cell in its box
+        box_row,box_col=cell[0]//3*3, cell[1]//3*3
+        best_any=None
+        best_free=None
+        for r in range(box_row,box_row+3):
+            for c in range(box_col,box_col+3):
+                if fixed[r][c] or (r,c)==cell:
+                    continue
+                change=swap_change(grid, cell, (r,c))
+                if best_any is None or change<best_any[0]:
+                    best_any=(change,(r,c))
+                if tabu.get(swap_key(cell,(r,c)),0)<=step:
+                    if best_free is None or change<best_free[0]:
+                        best_free=(change,(r,c))
+
+        if best_any is None:
+            no_improve += 1
+            continue
+
+        move=None
+        #aspiration: a tabu swap is allowed if it beats the best cost so far
+        if best_free is None or best_any[0]<best_free[0]:
+            if current+best_any[0]<best:
+                move=best_any
+        #otherwise take the best non-tabu swap if it lowers the cost,
+        #or sometimes even if it doesn't, to get out of a local optimum
+        if move is None and best_free is not None:
+            if best_free[0]<0 or rng.random()<=accept_prob:
+                move=best_free
+
+        if move is not None:
+            change,partner=move
+            (r1,c1),(r2,c2)=cell,partner
+            grid[r1][c1],grid[r2][c2]=grid[r2][c2],grid[r1][c1]
+            current += change
+            tabu[swap_key(cell,partner)]=step+tabu_tenure
+
+        #3. keep the best grid, count steps with no improvement
+        if current<best:
+            best=current
+            best_grid=[row[:] for row in grid]
+            no_improve=0
+        else:
+            no_improve += 1
+
+    return best_grid, best
