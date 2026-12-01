@@ -190,3 +190,52 @@ def min_conflicts_search(self, grid, fixed, rng, deadline, iteration_limit, acce
             no_improve += 1
 
     return best_grid, best
+
+class OutOfCalls(Exception):
+    pass
+
+
+def forward_checking_fill(self, grid, call_limit, heuristic):
+    #perturbation step: fill the empty cells with backtracking + forward checking
+    #heuristic "conflict" = my interim heuristic, "mrv" = fewest options first (paper)
+    #returns "solved", "no solution" or "limit"; cells filled so far stay filled
+    helper=type(self)(grid, variable_heuristic=heuristic, use_arc_consistency=False)
+    helper.preprocess_domains()
+    calls=0
+
+    def search():
+        nonlocal calls
+        calls += 1
+        if calls>call_limit:
+            raise OutOfCalls
+
+        if any(not helper.domains[r][c] for r in range(9) for c in range(9)):
+            return False
+
+        row,col=helper.select_variable()
+        if row is None:
+            return True
+
+        #smallest value first, like the paper
+        for value in sorted(helper.domains[row][col]):
+            saved=[[d.copy() for d in line] for line in helper.domains]
+            helper.grid[row][col]=value
+            helper.domains[row][col]={value}
+
+            if helper.update_domains(row, col, value) and search():
+                return True
+
+            helper.grid[row][col]=0
+            helper.domains=saved
+            self.backtrack_steps += 1
+        return False
+
+    try:
+        result="solved" if search() else "no solution"
+    except OutOfCalls:
+        result="limit"
+
+    self.recursive_calls += calls
+    for r in range(9):
+        grid[r]=helper.grid[r][:]
+    return result
