@@ -435,9 +435,10 @@ SudukoSolversWork.print_sa_statistics = print_sa_statistics
 
 #JACOB COnflict Heuristic
 
-from jacob_heuristics import conflict_heuristic
+from jacob_heuristics import conflict_heuristic, solve_ils
 
 SudukoSolversWork.conflict_heuristic = conflict_heuristic
+SudukoSolversWork.solve_ils = solve_ils
 
 from trevor_heuristics import LCB_scores, LCBh, LCB_scores_v2, LCBh_v2
 

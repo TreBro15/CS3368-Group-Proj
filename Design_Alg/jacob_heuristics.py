@@ -239,3 +239,63 @@ def forward_checking_fill(self, grid, call_limit, heuristic):
     for r in range(9):
         grid[r]=helper.grid[r][:]
     return result
+
+def solve_ils(self, time_limit=5.0, iteration_limit=1620, accept_prob=0.15, tabu_tenure=4,
+              reset_factor=1.0, alpha=0.8, fc_call_limit=2000, use_cp=True,
+              fc_heuristic="conflict", seed=None):
+    #paper Algorithm 2. Settings from [3]: 5 s limit for 9x9, iteration limit 20 x 81 cells,
+    #accept 15%, tabu 0.05 x 81 cells (about 4), reset factor 1.0 shrinking by 0.8
+    #fc_call_limit replaces the paper's 5 s forward checking limit so runs repeat exactly
+    rng=random.Random(seed)
+    deadline=time.perf_counter()+time_limit
+    self.ils_steps=0
+    self.perturbations=0
+    self.solved_by=None
+    self.solved=False
+
+    #1. arc consistency then any cell with one value left counts as fixed
+    self.preprocess_domains()
+    if not self.maintain_arc_consistency():
+        return False
+    grid=[row[:] for row in self.grid]
+    fixed=[[len(self.domains[r][c])==1 for c in range(9)] for r in range(9)]
+    for r in range(9):
+        for c in range(9):
+            if fixed[r][c]:
+                grid[r][c]=next(iter(self.domains[r][c]))
+    if all(all(row) for row in fixed):
+        self.solved_by="arc consistency"
+
+    #2. random start where every box is already correct
+    fill_boxes(grid, rng)
+
+    while self.solved_by is None and time.perf_counter()<deadline:
+        #3. local search
+        grid,cost=min_conflicts_search(self, grid, fixed, rng, deadline,
+                                       iteration_limit, accept_prob, tabu_tenure)
+        if cost==0:
+            self.solved_by="local search"
+            break
+
+        #4. perturbation: empty the conflicting cells plus a share of the other unfixed cells
+        self.perturbations += 1
+        to_empty=set(conflicting_cells(grid, fixed))
+        others=[(r,c) for r in range(9) for c in range(9)
+                if not fixed[r][c] and (r,c) not in to_empty]
+        rng.shuffle(others)
+        to_empty.update(others[:int(len(others)*reset_factor)])
+        for r,c in to_empty:
+            grid[r][c]=0
+
+        #refill with forward checking (use_cp=False refills randomly, for comparison)
+        if use_cp and forward_checking_fill(self, grid, fc_call_limit, fc_heuristic)=="solved":
+            self.solved_by="forward checking"
+            break
+
+        fill_boxes(grid, rng)
+        reset_factor *= alpha
+
+    if self.solved_by is not None:
+        self.grid=grid
+        self.solved=True
+    return self.solved
