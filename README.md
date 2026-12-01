@@ -51,6 +51,12 @@ of candidates it preserves in peer cells. Its default row, column, and box
 weights are `(1.0, 1.0, 1.5)` and can be overridden with the solver's
 `lcb_weights` argument.
 
+Jacob's Model:
+`solve_ils` fills every 3x3 box with its missing digits, then repairs the grid with
+min-conflicts swaps and a tabu list. When the swaps get stuck it empties the
+conflicting cells (plus a shrinking share of the others) and refills them with
+forward checking, picking cells with the conflict heuristic (Musliu and Winter 2017).
+
 ## How Results are Displayed
 Graphical Results should automatically display after run
 Tabular Results are stored in sudoku_benchmark.csv for viewing
@@ -60,6 +66,6 @@ Trevor: MRV, LCB, tester, benchmark, and the Kaggle loader
 
 Ahmad: SA approach.
 
-Jacob: the conflict heuristic.
+Jacob: the conflict heuristic (interim) and the min-conflicts iterated local search
 
 Shared code: taken from the PayThePizzo repo.

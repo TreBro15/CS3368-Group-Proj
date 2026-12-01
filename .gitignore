@@ -1,3 +1,4 @@
 # Testing Results
 Design_Alg\data\sudoku_benchmark.csv
 *.png
+__pycache__/
