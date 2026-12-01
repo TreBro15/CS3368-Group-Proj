@@ -13,7 +13,7 @@ Proposal Presentation: https://texastechuniversity-my.sharepoint.com/:p:/g/perso
 
 Interim Model Presentation: https://texastechuniversity-my.sharepoint.com/:p:/g/personal/aalrahaw_ttu_edu/IQAAOrzmqZCOQK2uRsKlo6DuAekp0WFQJdDGBFUJ4iqm9gU?e=8Tam1d
 
-Final Model Presentation: https://texastechuniversity-my.sharepoint.com/:p:/g/personal/bro32090_ttu_edu/IQBpkyvoJemrQ4-aT8FR66WXAUSBXFjMOngsct_Kzz3BAH0?e=5z0x7M
+Final Model Presentation: https://texastechuniversity-my.sharepoint.com/:p:/g/personal/aalrahaw_ttu_edu/IQCO2N3BVgdyTIH6Y8Zf5R6ZAR4wsG_6pb86S0Fxi1LVy58?e=AUkyK5
 
 Possible Code: https://github.com/PayThePizzo/SudokuSolver
 
